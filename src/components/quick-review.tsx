@@ -117,17 +117,18 @@ export function QuickReview({ profiles, onClose }: { profiles: readonly CompanyI
   const hint = offset > 40 ? 'ok' : offset < -40 || asking ? 'ajuste' : null;
 
   return (
-    <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Aprovação rápida">
+    <div className="fixed inset-0 z-50 flex flex-col items-center overflow-y-auto bg-black/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-label="Aprovação rápida">
       <button type="button" onClick={onClose} aria-label="Fechar" className="absolute top-4 right-4 rounded-full bg-white/10 p-2 text-white hover:bg-white/20"><X size={20} aria-hidden="true" /></button>
 
       {!finished && piece && (
-        <>
+        <div className="m-auto flex w-full flex-col items-center gap-4 py-6">
           <div className="text-center text-sm text-white/80">
             {index + 1} de {queue.length} · <span className="font-medium text-white">{company(piece.company).short}</span> · {piece.inMonthPlan ? 'plano do mês' : 'extra'}
           </div>
+          <div className={cn('flex w-full flex-col items-center gap-4', asking && 'md:flex-row md:items-start md:justify-center')}>
           <div
             key={piece.id}
-            className="ai-reveal relative w-full max-w-[340px] cursor-grab touch-none select-none active:cursor-grabbing"
+            className={cn('ai-reveal relative w-full cursor-grab touch-none select-none transition-[max-width] duration-300 active:cursor-grabbing', asking ? 'max-w-[240px]' : 'max-w-[340px]')}
             onPointerDown={onDown}
             onPointerMove={onMove}
             onPointerUp={onUp}
@@ -195,11 +196,12 @@ export function QuickReview({ profiles, onClose }: { profiles: readonly CompanyI
               <p className="text-xs text-white/60">Arraste para o lado ou use as setas ← →</p>
             </>
           )}
-        </>
+          </div>
+        </div>
       )}
 
       {finished && (
-        <div className="ai-reveal flex w-full max-w-sm flex-col items-center gap-3 rounded-2xl bg-surface-raised p-6 text-center shadow-2xl">
+        <div className="ai-reveal m-auto flex w-full max-w-sm flex-col items-center gap-3 rounded-2xl bg-surface-raised p-6 text-center shadow-2xl">
           <PartyPopper size={36} className="ai-pop text-success" aria-hidden="true" />
           <div className="text-lg font-semibold">{queue.length === 0 ? 'Nada esperando aprovação' : 'Pronto!'}</div>
           {queue.length > 0 && (
