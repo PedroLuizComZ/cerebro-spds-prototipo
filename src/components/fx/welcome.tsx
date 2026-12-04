@@ -3,8 +3,6 @@
 import { ArrowRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 
-const KEY = 'spds-welcome-seen';
-
 function greeting(): string {
   const h = new Date().getHours();
   if (h < 12) return 'Bom dia';
@@ -13,29 +11,20 @@ function greeting(): string {
 }
 
 /**
- * Abertura da central: foto real do Instituto, o nome e a saudação. Aparece uma vez por sessão
- * (ou sempre que a URL tiver ?intro). Clique em qualquer lugar para entrar.
+ * Abertura do Cérebro SPDS: mural de posts reais, o nome e a saudação. Aparece a cada carregamento
+ * da página, em qualquer tela. Clique em qualquer lugar para entrar.
  */
 export function Welcome({ name }: { name: string }) {
   const [state, setState] = useState<'hidden' | 'shown' | 'leaving'>('hidden');
 
+  // Toda vez que a página carrega (abrir o link, recarregar), em qualquer tela. Navegar por
+  // dentro do sistema não remonta o shell, então a abertura não volta durante o uso.
   useEffect(() => {
-    let seen = false;
-    try {
-      seen = sessionStorage.getItem(KEY) === '1';
-    } catch {
-      /* sem storage: mostra */
-    }
-    if (!seen || window.location.search.includes('intro')) setState('shown');
+    setState('shown');
   }, []);
 
   const enter = () => {
     setState('leaving');
-    try {
-      sessionStorage.setItem(KEY, '1');
-    } catch {
-      /* ignora */
-    }
     setTimeout(() => setState('hidden'), 650);
   };
 
