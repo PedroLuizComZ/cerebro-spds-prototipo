@@ -8,7 +8,6 @@ npm install
 npm run dev     # http://localhost:3600
 ```
 
-Publicado na Vercel com senha: defina a variável `SITE_PASSWORD` no projeto. Sem ela (rodando
-local), o protótipo abre direto.
+Publicado com uma senha simples (em `src/lib/gate.ts`). Rodando local, abre direto.
 
 Feito por [Stone One](https://stoneoneti.com).

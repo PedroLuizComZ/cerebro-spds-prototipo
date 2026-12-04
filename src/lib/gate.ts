@@ -1,4 +1,9 @@
-/** Senha de acesso ao protótipo publicado: vem só da variável SITE_PASSWORD (nunca do código). */
+/**
+ * Senha de acesso ao protótipo publicado. Fica no código de propósito: é só um protótipo, e a
+ * senha serve para o link não abrir para qualquer um. Rodando local (localhost), não é pedida.
+ */
+export const GATE_PASSWORD = 'cerebrospds';
+
 export const GATE_COOKIE = 'spds-acesso';
 
 export async function gateToken(password: string): Promise<string> {
